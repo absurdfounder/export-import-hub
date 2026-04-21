@@ -7,6 +7,6 @@
   {"period":"2025-06","reporter":"IND","partner":"ARE","flow":"Export","hs":"1006","commodity":"Rice","quantity":170300,"unit":"KG","valueUsd":1016000,"port":"Mundra","source":"TRADESTAT"},
   {"period":"2025-07","reporter":"IND","partner":"USA","flow":"Export","hs":"3004","commodity":"Medicaments","quantity":69000,"unit":"KG","valueUsd":2150000,"port":"Chennai","source":"UN_COMTRADE"},
   {"period":"2025-08","reporter":"IND","partner":"BGD","flow":"Export","hs":"5205","commodity":"Cotton yarn","quantity":94000,"unit":"KG","valueUsd":631000,"port":"Kolkata","source":"TRADESTAT"},
-  {"period":"2025-09","reporter":"IND","partner":"SAU","flow":"Export","hs":"2710","commodity":"Petroleum oils","quantity":205000,"unit":"KG","valueUsd":1402000,"port":"Kandla","source":"UN_COMTRADE"},
-  {"period":"2025-10","reporter":"IND","partner":"CHN","flow":"Import","hs":"2710","commodity":"Petroleum oils","quantity":188000,"unit":"KG","valueUsd":1328000,"port":"Paradip","source":"TRADESTAT"}
+  {"period":"2025-09","reporter":"IND","partner":"SAU","flow":"Export","hs":"2710","commodity":"Petroleum oils","quantity":120000,"unit":"KG","valueUsd":1805000,"port":"Mumbai","source":"UN_COMTRADE"},
+  {"period":"2025-10","reporter":"IND","partner":"CHN","flow":"Import","hs":"2710","commodity":"Petroleum oils","quantity":222000,"unit":"KG","valueUsd":2950000,"port":"Visakhapatnam","source":"TRADESTAT"}
 ]
