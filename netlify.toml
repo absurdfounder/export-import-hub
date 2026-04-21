@@ -1,0 +1,23 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/trade/search"
+  to = "/.netlify/functions/trade-search"
+  status = 200
+
+[[redirects]]
+  from = "/api/trade/trend"
+  to = "/.netlify/functions/trade-trend"
+  status = 200
+
+[[redirects]]
+  from = "/api/trade/top-partners"
+  to = "/.netlify/functions/trade-top-partners"
+  status = 200
+
+[[redirects]]
+  from = "/api/metadata/hs-codes"
+  to = "/.netlify/functions/metadata-hs-codes"
+  status = 200

@@ -1,0 +1,15 @@
+{
+  "name": "official-trade-query-netlify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Netlify-ready official trade query app",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'Static app; no build step required'",
+    "deploy": "netlify deploy",
+    "deploy:prod": "netlify deploy --prod"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.36.1"
+  }
+}
