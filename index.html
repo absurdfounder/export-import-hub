@@ -3,124 +3,491 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trade Query App</title>
+  <title>Official Trade Query System</title>
   <style>
-    :root{--bg:#081225;--panel:#111c33;--panel2:#16233f;--text:#eef4ff;--muted:#aab8d6;--line:#243353;--accent:#62a5ff;--accent2:#3dd9c5;--ok:#28c38a;--warn:#ffb84d;--radius:18px}
-    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(180deg,#07101f,#0b1730);color:var(--text)}
-    .wrap{max-width:1280px;margin:0 auto;padding:24px}.hero,.stats,.main,.charts{display:grid;gap:16px}.hero{grid-template-columns:1.4fr .8fr}.stats{grid-template-columns:repeat(4,1fr)}.main{grid-template-columns:320px 1fr}.charts{grid-template-columns:1fr 1fr}
-    .card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
-    .p24{padding:24px}.title{font-size:36px;line-height:1.05;margin:10px 0}.muted{color:var(--muted)} .pill,.badge,.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04)} .pill{padding:7px 12px;font-size:12px}.badge{padding:8px 12px;font-size:12px}.tags{display:flex;gap:10px;flex-wrap:wrap}
-    .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{padding:16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)} .mini .k{font-size:12px;color:var(--muted)} .mini .v{font-weight:700;margin-top:6px}
-    .stat{padding:18px;display:flex;justify-content:space-between;gap:12px}.stat .v{font-size:30px;font-weight:800}.stat .k,.stat .h{color:var(--muted)} .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.05)}
-    .field{margin-bottom:14px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}.input,.select,.btn{width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:#1a2743;color:var(--text);font:inherit}.btn{cursor:pointer;background:linear-gradient(135deg,rgba(98,165,255,.35),rgba(61,217,197,.22));font-weight:700}.btn.secondary{background:#16233f}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .endpoint,.note{padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)} .endpoint{font-size:12px;color:var(--muted);word-break:break-all}.note{font-size:14px;color:var(--muted);line-height:1.5}.ok{color:#c5f5e3}.warn{color:#ffe1ae}
-    .tabs{display:flex;gap:10px;flex-wrap:wrap;padding:8px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-bottom:16px}.tab{padding:10px 14px;border-radius:12px;cursor:pointer;color:var(--muted)}.tab.active{background:#1a2743;color:var(--text);border:1px solid var(--line)}.panel{display:none}.panel.active{display:block}
-    table{width:100%;border-collapse:collapse;min-width:940px} .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:18px} th,td{padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left} th{font-size:12px;color:#b8c7ea;text-transform:uppercase} .tag{padding:5px 10px;font-size:12px}
-    .bars{height:260px;display:flex;align-items:end;gap:14px}.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px}.bar{width:100%;max-width:78px;min-height:14px;border-radius:14px 14px 8px 8px;background:linear-gradient(180deg,var(--accent2),var(--accent))}.bar-label,.bar-value{font-size:12px;color:var(--muted);text-align:center}
-    svg{width:100%;height:260px;display:block}.job{padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);margin-bottom:12px}.job-top{display:flex;justify-content:space-between;gap:12px}.status{padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line)} .healthy{background:rgba(40,195,138,.15);color:#baf0db}.idle{background:rgba(255,184,77,.15);color:#ffe2b4}
-    pre{margin:0;padding:16px;overflow:auto;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);font-size:12px;color:#d6e5ff}
-    @media(max-width:1100px){.hero,.stats,.main,.charts{grid-template-columns:1fr}} @media(max-width:720px){.wrap{padding:16px}.title{font-size:28px}.row2{grid-template-columns:1fr}}
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.12);
+      --text: #eef2ff;
+      --muted: #a5b4fc;
+      --soft: #cbd5e1;
+      --shadow: 0 20px 50px rgba(0,0,0,0.25);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(96,165,250,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(34,211,238,0.16), transparent 26%),
+        linear-gradient(180deg, #0b1020 0%, #111827 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { max-width: 1380px; margin: 0 auto; padding: 28px; }
+    .grid { display: grid; gap: 18px; }
+    .hero { grid-template-columns: 1.5fr 0.8fr; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .main { grid-template-columns: 320px 1fr; align-items: start; }
+    .charts { grid-template-columns: 1fr 1fr; }
+    .sources { grid-template-columns: 1.05fr 0.95fr; }
+    .footer-grid { grid-template-columns: repeat(3, 1fr); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+    .card-header { padding: 22px 22px 0 22px; }
+    .card-body { padding: 22px; }
+    .title { margin: 0; font-size: 18px; font-weight: 700; }
+    .desc { margin: 8px 0 0 0; color: var(--soft); font-size: 14px; line-height: 1.5; }
+    .hero-main { display: flex; justify-content: space-between; gap: 22px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text); font-size: 12px;
+    }
+    .hero h1 { margin: 14px 0 8px 0; font-size: 38px; line-height: 1.05; letter-spacing: -0.02em; }
+    .hero p.lead { max-width: 760px; color: var(--soft); font-size: 15px; line-height: 1.65; margin: 0 0 18px 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .badge { padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.07); border: 1px solid var(--border); font-size: 12px; color: var(--text); }
+    .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-width: 260px; }
+    .mini { padding: 16px; border-radius: 22px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+    .mini .k { color: var(--soft); font-size: 12px; }
+    .mini .v { margin-top: 6px; font-size: 18px; font-weight: 700; }
+    .stat { padding: 18px; display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+    .stat .label { font-size: 13px; color: var(--soft); }
+    .stat .value { font-size: 30px; font-weight: 800; margin-top: 8px; }
+    .stat .hint { font-size: 12px; color: var(--soft); margin-top: 6px; }
+    .stat .icon { width: 44px; height: 44px; border-radius: 16px; display: grid; place-items: center; background: rgba(255,255,255,0.07); font-size: 18px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; margin-bottom: 8px; font-size: 13px; color: var(--soft); font-weight: 600; }
+    .input, .select, .button { width: 100%; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--text); border-radius: 18px; padding: 12px 14px; font: inherit; outline: none; }
+    .input:focus, .select:focus, .button:focus { border-color: rgba(96,165,250,0.85); box-shadow: 0 0 0 3px rgba(96,165,250,0.18); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .generated, .panel-note, pre, .codebox {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 18px; padding: 14px; font-size: 12px; color: var(--soft); line-height: 1.6; word-break: break-word;
+    }
+    .button { cursor: pointer; font-weight: 700; background: linear-gradient(135deg, rgba(96,165,250,0.35), rgba(34,211,238,0.24)); transition: transform .15s ease, opacity .15s ease; }
+    .button:hover { transform: translateY(-1px); opacity: .98; }
+    .tabs, .subtabs { display: flex; gap: 10px; padding: 8px; border-radius: 20px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); margin-bottom: 16px; flex-wrap: wrap; }
+    .subtabs { padding: 0; border: none; background: transparent; margin-bottom: 12px; }
+    .tab, .subtab { padding: 10px 16px; border-radius: 14px; cursor: pointer; font-size: 14px; color: var(--soft); border: 1px solid transparent; user-select: none; }
+    .subtab { background: rgba(255,255,255,0.04); border-color: var(--border); }
+    .tab.active, .subtab.active { background: rgba(255,255,255,0.08); color: var(--text); border-color: var(--border); }
+    .tab-panel, .subpanel { display: none; }
+    .tab-panel.active, .subpanel.active { display: block; }
+    .table-wrap { overflow: auto; border-radius: 20px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 980px; }
+    th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; }
+    th { color: var(--muted); font-size: 12px; letter-spacing: .03em; text-transform: uppercase; }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+    .outline-badge { display: inline-block; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; color: var(--text); white-space: nowrap; }
+    .job { border-radius: 20px; border: 1px solid var(--border); padding: 16px; background: rgba(255,255,255,0.04); margin-bottom: 12px; }
+    .job-top, .canvas-title { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .status { padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid var(--border); white-space: nowrap; }
+    .healthy { background: rgba(52,211,153,0.14); color: #bbf7d0; }
+    .idle { background: rgba(251,191,36,0.14); color: #fde68a; }
+    pre, .codebox { overflow: auto; color: #dbeafe; }
+    .canvas-box { border: 1px solid var(--border); border-radius: 22px; background: rgba(255,255,255,0.04); padding: 18px; }
+    .canvas-title { margin-bottom: 12px; font-size: 14px; color: var(--soft); }
+    .bars { height: 260px; display: flex; align-items: end; gap: 16px; padding-top: 18px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+    .bar { width: 100%; max-width: 84px; border-radius: 16px 16px 8px 8px; background: linear-gradient(180deg, rgba(34,211,238,0.95), rgba(96,165,250,0.65)); min-height: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.16); }
+    .bar-label, .bar-value { font-size: 12px; text-align: center; color: var(--soft); overflow: hidden; text-overflow: ellipsis; width: 100%; }
+    .line-svg { width: 100%; height: 260px; display: block; }
+    .muted { color: var(--soft); }
+    @media (max-width: 1100px) { .hero, .main, .charts, .sources, .stats, .footer-grid { grid-template-columns: 1fr; } .hero-main { flex-direction: column; align-items: start; } .mini-grid { width: 100%; } }
+    @media (max-width: 720px) { .container { padding: 16px; } .hero h1 { font-size: 28px; } .row-2 { grid-template-columns: 1fr; } .tabs { gap: 8px; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hero">
-      <div class="card p24">
-        <div class="pill">Working static app for Netlify</div>
-        <div class="title">Trade Query App</div>
-        <p class="muted">This version is intentionally simple and actually works after deploy. It loads a JSON dataset, filters it client-side, shows charts, and exports results to CSV. No server functions required.</p>
-        <div class="tags">
-          <span class="badge">Netlify-ready</span><span class="badge">Static only</span><span class="badge">JSON dataset</span><span class="badge">CSV export</span>
-        </div>
-      </div>
-      <div class="card p24">
-        <div class="mini-grid">
-          <div class="mini"><div class="k">Deploy type</div><div class="v">Static site</div></div>
-          <div class="mini"><div class="k">Backend needed</div><div class="v">No</div></div>
-          <div class="mini"><div class="k">Works on Netlify</div><div class="v">Yes</div></div>
-          <div class="mini"><div class="k">Real source swap later</div><div class="v">Easy</div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stats" style="margin-top:16px">
-      <div class="card stat"><div><div class="k">Rows matched</div><div class="v" id="rowsMatched">0</div><div class="h">Filtered result count</div></div><div class="ico">#</div></div>
-      <div class="card stat"><div><div class="k">Trade value</div><div class="v" id="tradeValue">$0</div><div class="h">Visible rows total</div></div><div class="ico">$</div></div>
-      <div class="card stat"><div><div class="k">Quantity</div><div class="v" id="tradeQty">0</div><div class="h">Visible rows total</div></div><div class="ico">Q</div></div>
-      <div class="card stat"><div><div class="k">Ports</div><div class="v" id="portCount">0</div><div class="h">Distinct visible ports</div></div><div class="ico">P</div></div>
-    </div>
-
-    <div class="main" style="margin-top:16px">
-      <div class="card p24">
-        <div style="font-size:24px;font-weight:800;margin-bottom:6px">Query builder</div>
-        <div class="muted" style="margin-bottom:16px">These filters work on the bundled dataset right now.</div>
-        <div class="field"><label>Search</label><input id="searchText" class="input" placeholder="rice or 1006"></div>
-        <div class="field"><label>Reporter</label><select id="reporter" class="select"></select></div>
-        <div class="field"><label>Partner</label><select id="partner" class="select"></select></div>
-        <div class="field"><label>Flow</label><select id="flow" class="select"><option value="">All</option><option value="Export">Export</option><option value="Import">Import</option></select></div>
-        <div class="field"><label>HS code</label><select id="hs" class="select"></select></div>
-        <div class="row2">
-          <div class="field"><label>From</label><input id="fromDate" class="input" value="2025-01"></div>
-          <div class="field"><label>To</label><input id="toDate" class="input" value="2025-12"></div>
-        </div>
-        <div class="endpoint" id="endpointBox"></div>
-        <div class="note" id="feedbackBox" style="margin-top:12px;display:none"></div>
-        <div class="row2" style="margin-top:12px">
-          <button class="btn" id="runBtn">Run query</button>
-          <button class="btn secondary" id="resetBtn">Reset</button>
-        </div>
-      </div>
-
-      <div>
-        <div class="tabs"><div class="tab active" data-panel="results">Results</div><div class="tab" data-panel="charts">Charts</div><div class="tab" data-panel="sources">Sources</div></div>
-        <div class="panel active" id="results">
-          <div class="card p24">
-            <div style="font-size:28px;font-weight:800">Query results</div>
-            <div class="muted" id="resultSummary" style="margin:6px 0 16px">Loading…</div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Period</th><th>Reporter</th><th>Partner</th><th>Flow</th><th>HS</th><th>Commodity</th><th>Port</th><th>Quantity</th><th>Value (USD)</th><th>Source</th></tr></thead>
-                <tbody id="resultsBody"></tbody>
-              </table>
+  <div class="container">
+    <div class="grid hero">
+      <section class="card">
+        <div class="card-body hero-main">
+          <div>
+            <div class="pill">🛡️ Official-source trade intelligence only</div>
+            <h1>Official Trade Query System</h1>
+            <p class="lead">Query exports and imports directly from official statistical sources like UN Comtrade, India TRADESTAT, and government open data systems. This app is built for official trade statistics, not private company-to-company shipment records.</p>
+            <div class="badges">
+              <span class="badge">UN Comtrade</span>
+              <span class="badge">India TRADESTAT</span>
+              <span class="badge">data.gov.in</span>
+              <span class="badge">Postgres-ready</span>
+              <span class="badge">HTML + JS only</span>
             </div>
           </div>
-        </div>
-        <div class="panel" id="charts">
-          <div class="charts">
-            <div class="card p24"><div style="font-size:22px;font-weight:800;margin-bottom:8px">Trade value trend</div><svg id="trendSvg" viewBox="0 0 700 260" preserveAspectRatio="none"></svg></div>
-            <div class="card p24"><div style="font-size:22px;font-weight:800;margin-bottom:8px">Value by port</div><div id="barWrap" class="bars"></div></div>
+          <div class="mini-grid">
+            <div class="mini"><div class="k">Primary mode</div><div class="v">Static app</div></div>
+            <div class="mini"><div class="k">Data model</div><div class="v">Sample official facts</div></div>
           </div>
         </div>
-        <div class="panel" id="sources">
-          <div class="charts">
-            <div class="card p24"><div style="font-size:22px;font-weight:800;margin-bottom:12px">Dataset</div><div class="note"><span class="ok">This version works entirely from <code>data/trade.json</code>.</span><br><br>That is why it deploys cleanly on Netlify with no backend setup.</div><pre style="margin-top:12px">GET /data/trade.json</pre></div>
-            <div class="card p24"><div style="font-size:22px;font-weight:800;margin-bottom:12px">Next step</div><div class="note">Swap the local JSON with a build pipeline from official sources, or add a real API later. The UI does not need to change much.</div></div>
-          </div>
+      </section>
+      <aside class="card">
+        <div class="card-header"><h2 class="title">Build status</h2><p class="desc">Working static HTML app with logging, filtering, charts, CSV export, and no backend dependency.</p></div>
+        <div class="card-body">
+          <div class="panel-note" style="margin-bottom:12px;"><strong style="color:var(--text);">Included now</strong><br>Query builder, results table, visual summaries, tabs, source status, and starter backend snippets.</div>
+          <div class="panel-note" style="margin-bottom:12px;"><strong style="color:var(--text);">Console logging</strong><br>Open DevTools to see <code>[trade-app]</code> logs for init, query, reset, export, and tab clicks.</div>
+          <button class="button" id="exportBtn">Export current view</button>
         </div>
-      </div>
+      </aside>
     </div>
+
+    <div class="grid stats" style="margin-top:18px;">
+      <section class="card stat"><div><div class="label">Total trade value</div><div class="value" id="statValue">$0</div><div class="hint">Current filtered dataset</div></div><div class="icon">🌍</div></section>
+      <section class="card stat"><div><div class="label">Total quantity</div><div class="value" id="statQty">0</div><div class="hint">Aggregated official records</div></div><div class="icon">📊</div></section>
+      <section class="card stat"><div><div class="label">Ports covered</div><div class="value" id="statPorts">0</div><div class="hint">Distinct ports in current result</div></div><div class="icon">🏛️</div></section>
+      <section class="card stat"><div><div class="label">Momentum</div><div class="value" id="statMomentum">—</div><div class="hint">Latest period vs previous</div></div><div class="icon">🔄</div></section>
+    </div>
+
+    <div class="grid main" style="margin-top:18px;">
+      <aside class="card">
+        <div class="card-header"><h2 class="title">Query builder</h2><p class="desc">Run filters against the bundled sample dataset.</p></div>
+        <div class="card-body">
+          <div class="field"><label for="searchText">Search</label><input class="input" id="searchText" placeholder="Commodity or HS code" value="rice"></div>
+          <div class="field"><label for="reporter">Reporter country</label><select class="select" id="reporter"></select></div>
+          <div class="field"><label for="partner">Partner country</label><select class="select" id="partner"></select></div>
+          <div class="field"><label for="flow">Trade flow</label><select class="select" id="flow"><option value="Export">Export</option><option value="Import">Import</option></select></div>
+          <div class="field"><label for="hs">HS code</label><select class="select" id="hs"></select></div>
+          <div class="row-2">
+            <div class="field"><label for="fromDate">From</label><input class="input" id="fromDate" value="2025-01" placeholder="2025-01"></div>
+            <div class="field"><label for="toDate">To</label><input class="input" id="toDate" value="2025-12" placeholder="2025-12"></div>
+          </div>
+          <div class="field"><div class="generated" id="generatedEndpoint"></div></div>
+          <div id="queryFeedback" class="panel-note" style="margin-bottom:12px; display:none;"></div>
+          <div class="row-2">
+            <button class="button" id="runQueryBtn">Run query</button>
+            <button class="button" id="resetQueryBtn" style="background: rgba(255,255,255,0.06);">Reset</button>
+          </div>
+        </div>
+      </aside>
+
+      <section>
+        <div class="tabs">
+          <div class="tab active" data-tab="results">Results</div>
+          <div class="tab" data-tab="charts">Charts</div>
+          <div class="tab" data-tab="sources">Sources</div>
+          <div class="tab" data-tab="developer">Developer</div>
+        </div>
+
+        <div class="tab-panel active" id="panel-results">
+          <div class="card">
+            <div class="card-header"><h2 class="title">Query results</h2><p class="desc"><span id="resultCount">0</span> rows matched.</p></div>
+            <div class="card-body"><div class="table-wrap"><table><thead><tr><th>Period</th><th>Flow</th><th>HS</th><th>Commodity</th><th>Partner</th><th>Port</th><th>Quantity</th><th>Value (USD)</th><th>Source</th></tr></thead><tbody id="resultsTable"></tbody></table></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-charts">
+          <div class="grid charts">
+            <div class="card"><div class="card-header"><h2 class="title">Trade value trend</h2><p class="desc">Monthly value for the current filter selection.</p></div><div class="card-body"><div class="canvas-box"><div class="canvas-title"><span>Value trend</span><span id="trendSummary">No data</span></div><svg class="line-svg" id="lineChart" viewBox="0 0 700 260" preserveAspectRatio="none"></svg></div></div></div>
+            <div class="card"><div class="card-header"><h2 class="title">Value by port</h2><p class="desc">Aggregated value across the visible result set.</p></div><div class="card-body"><div class="canvas-box"><div class="canvas-title"><span>Port summary</span><span id="portSummaryLabel">No data</span></div><div class="bars" id="barChart"></div></div></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-sources">
+          <div class="grid sources">
+            <div class="card"><div class="card-header"><h2 class="title">Ingestion status</h2><p class="desc">Mock official-source synchronization jobs.</p></div><div class="card-body" id="jobs"></div></div>
+            <div class="card"><div class="card-header"><h2 class="title">Official-only boundaries</h2><p class="desc">What this system is built to answer.</p></div><div class="card-body"><div class="panel-note" style="margin-bottom:12px;"><strong style="color:var(--text);">Good fit</strong><br>Product, HS code, country, value, quantity, period, and official trend analysis.</div><div class="panel-note" style="margin-bottom:12px;"><strong style="color:var(--text);">Not included</strong><br>Company-to-company shipment details like exact exporter name or buyer name.</div><div class="panel-note"><strong style="color:var(--text);">Next step</strong><br>Replace the bundled dataset with real official-source ingestion.</div></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-developer">
+          <div class="grid charts">
+            <div class="card"><div class="card-header"><h2 class="title">API contract</h2><p class="desc">Suggested HTTPS endpoints for a future backend.</p></div><div class="card-body" id="apiExamples"></div></div>
+            <div class="card"><div class="card-header"><h2 class="title">Starter code</h2><p class="desc">Snippets for a future backend.</p></div><div class="card-body"><div class="subtabs"><div class="subtab active" data-subtab="sql">SQL</div><div class="subtab" data-subtab="api">FastAPI</div><div class="subtab" data-subtab="notes">Notes</div></div><div class="subpanel active" id="subpanel-sql"><pre id="sqlBox"></pre></div><div class="subpanel" id="subpanel-api"><pre id="apiBox"></pre></div><div class="subpanel" id="subpanel-notes"><div class="panel-note" style="margin-bottom:12px;">Mirror the raw official payload first, then normalize into fact tables.</div><div class="panel-note" style="margin-bottom:12px;">Keep source provenance on every row.</div><div class="panel-note">Add auth, caching, and CSV exports before production launch.</div></div></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="card" style="margin-top:18px;"><div class="card-header"><h2 class="title">What to wire next</h2><p class="desc">This static app is ready to be connected to a real backend.</p></div><div class="card-body grid footer-grid"><div class="panel-note"><strong style="color:var(--text);">1. ETL jobs</strong><br>Fetch official data on schedule and normalize records.</div><div class="panel-note"><strong style="color:var(--text);">2. Backend queries</strong><br>Implement search, trends, rankings, and metadata lookup.</div><div class="panel-note"><strong style="color:var(--text);">3. Production polish</strong><br>Add auth, saved views, downloads, and source drill-down.</div></div></div>
   </div>
-<script>
-const countries=[['','All'],['IND','India'],['ARE','United Arab Emirates'],['USA','United States'],['BGD','Bangladesh'],['SAU','Saudi Arabia'],['CHN','China']];
-const hsOptions=[['','All'],['1006','1006 — Rice'],['3004','3004 — Medicaments'],['5205','5205 — Cotton yarn'],['6109','6109 — T-shirts'],['2710','2710 — Petroleum oils']];
-const state={rows:[],reporter:'IND',partner:'ARE',flow:'Export',hs:'1006',fromDate:'2025-01',toDate:'2025-12',searchText:'rice'};
-function qs(id){return document.getElementById(id)}
-function fmtMoney(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n||0)}
-function fmtNum(n){return new Intl.NumberFormat().format(n||0)}
-function fillSelect(el,items,val){el.innerHTML=items.map(([v,l])=>`<option value="${v}" ${v===val?'selected':''}>${l}</option>`).join('')}
-async function loadData(){const res=await fetch('./data/trade.json'); if(!res.ok) throw new Error('Failed to load data'); state.rows=await res.json();}
-function filtered(){const q=state.searchText.trim().toLowerCase(); return state.rows.filter(r=> (!state.reporter||r.reporter===state.reporter)&&(!state.partner||r.partner===state.partner)&&(!state.flow||r.flow===state.flow)&&(!state.hs||r.hs===state.hs)&&(!state.fromDate||r.period>=state.fromDate)&&(!state.toDate||r.period<=state.toDate)&&(!q||r.commodity.toLowerCase().includes(q)||r.hs.includes(q)||r.port.toLowerCase().includes(q))).sort((a,b)=>a.period.localeCompare(b.period));}
-function renderEndpoint(){qs('endpointBox').textContent=`/data/trade.json -> filter(reporter=${state.reporter||'ALL'}, partner=${state.partner||'ALL'}, flow=${state.flow||'ALL'}, hs=${state.hs||'ALL'}, from=${state.fromDate}, to=${state.toDate}, q=${state.searchText||''})`;}
-function renderStats(rows){qs('rowsMatched').textContent=rows.length; qs('tradeValue').textContent=fmtMoney(rows.reduce((s,r)=>s+r.valueUsd,0)); qs('tradeQty').textContent=fmtNum(rows.reduce((s,r)=>s+r.quantity,0)); qs('portCount').textContent=new Set(rows.map(r=>r.port)).size;}
-function renderTable(rows){qs('resultSummary').textContent=`${rows.length} row${rows.length===1?'':'s'} matched.`; qs('resultsBody').innerHTML=rows.length?rows.map(r=>`<tr><td>${r.period}</td><td>${r.reporter}</td><td>${r.partner}</td><td>${r.flow}</td><td>${r.hs}</td><td>${r.commodity}</td><td>${r.port}</td><td>${fmtNum(r.quantity)} ${r.unit}</td><td>${fmtMoney(r.valueUsd)}</td><td><span class="tag">${r.source}</span></td></tr>`).join(''):`<tr><td colspan="10" class="muted">No rows matched. Try Reset.</td></tr>`}
-function renderBars(rows){const map={}; rows.forEach(r=>map[r.port]=(map[r.port]||0)+r.valueUsd); const items=Object.entries(map).map(([port,value])=>({port,value})); const max=Math.max(1,...items.map(i=>i.value)); qs('barWrap').innerHTML=items.length?items.map(i=>`<div class="bar-col"><div class="bar-value">${fmtMoney(i.value)}</div><div class="bar" style="height:${Math.max(16,Math.round(i.value/max*180))}px"></div><div class="bar-label">${i.port}</div></div>`).join(''):`<div class="muted">No chart data.</div>`;}
-function renderTrend(rows){const svg=qs('trendSvg'); if(!rows.length){svg.innerHTML='';return;} const w=700,h=260,padX=34,padT=18,padB=34,max=Math.max(...rows.map(r=>r.valueUsd)),min=Math.min(...rows.map(r=>r.valueUsd),0),span=Math.max(max-min,1); const pts=rows.map((r,i)=>({x:padX+i*((w-padX*2)/Math.max(rows.length-1,1)),y:padT+((max-r.valueUsd)/span)*(h-padT-padB),label:r.period})); const path=pts.map((p,i)=>`${i?'L':'M'}${p.x},${p.y}`).join(' '); const area=`${path} L ${pts[pts.length-1].x},${h-padB} L ${pts[0].x},${h-padB} Z`; svg.innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(61,217,197,.35)"/><stop offset="100%" stop-color="rgba(98,165,255,.04)"/></linearGradient></defs>${[0,.25,.5,.75,1].map(s=>{const y=padT+s*(h-padT-padB); return `<line x1="${padX}" y1="${y}" x2="${w-padX}" y2="${y}" stroke="rgba(255,255,255,.09)" stroke-dasharray="4 6"/>`}).join('')}<path d="${area}" fill="url(#g)"></path><path d="${path}" fill="none" stroke="#69e3d2" stroke-width="4" stroke-linecap="round"/>${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="#dffaf6"></circle><text x="${p.x}" y="${h-10}" font-size="11" text-anchor="middle" fill="rgba(255,255,255,.7)">${p.label}</text>`).join('')}`;}
-function renderFeedback(rows){const box=qs('feedbackBox'); box.style.display='block'; box.innerHTML=rows.length?`<span class="ok">Query ran successfully.</span><br>Found ${rows.length} matching row${rows.length===1?'':'s'}.`:`<span class="warn">No matching rows.</span><br>Use Reset to load the default working example.`;}
-function renderAll(withFeedback=false){const rows=filtered(); renderEndpoint(); renderStats(rows); renderTable(rows); renderBars(rows); renderTrend(rows); if(withFeedback) renderFeedback(rows);}
-function syncState(){state.searchText=qs('searchText').value;state.reporter=qs('reporter').value;state.partner=qs('partner').value;state.flow=qs('flow').value;state.hs=qs('hs').value;state.fromDate=qs('fromDate').value;state.toDate=qs('toDate').value;}
-function bind(){['searchText','reporter','partner','flow','hs','fromDate','toDate'].forEach(id=>qs(id).addEventListener('input',()=>{syncState();renderAll(false)})); qs('runBtn').onclick=()=>{syncState();renderAll(true)}; qs('resetBtn').onclick=()=>{state.reporter='IND';state.partner='ARE';state.flow='Export';state.hs='1006';state.fromDate='2025-01';state.toDate='2025-12';state.searchText='rice'; qs('searchText').value=state.searchText; qs('reporter').value=state.reporter; qs('partner').value=state.partner; qs('flow').value=state.flow; qs('hs').value=state.hs; qs('fromDate').value=state.fromDate; qs('toDate').value=state.toDate; renderAll(true)}; document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active')); t.classList.add('active'); qs(t.dataset.panel).classList.add('active')});}
-function initControls(){fillSelect(qs('reporter'),countries,state.reporter); fillSelect(qs('partner'),countries,state.partner); fillSelect(qs('hs'),hsOptions,state.hs); qs('flow').value=state.flow; qs('searchText').value=state.searchText; qs('fromDate').value=state.fromDate; qs('toDate').value=state.toDate;}
-(async function(){initControls(); bind(); try{await loadData(); renderAll(true);}catch(e){qs('feedbackBox').style.display='block'; qs('feedbackBox').innerHTML=`<span class="warn">Failed to load dataset.</span><br>${e.message}`;}})();
-</script>
+
+  <script>
+    const countries = [
+      { code: "IND", name: "India" },
+      { code: "ARE", name: "United Arab Emirates" },
+      { code: "USA", name: "United States" },
+      { code: "SAU", name: "Saudi Arabia" },
+      { code: "BGD", name: "Bangladesh" },
+      { code: "CHN", name: "China" }
+    ];
+
+    const products = [
+      { hs: "1006", name: "Rice" },
+      { hs: "3004", name: "Medicaments" },
+      { hs: "6109", name: "T-shirts, singlets" },
+      { hs: "5205", name: "Cotton yarn" },
+      { hs: "2710", name: "Petroleum oils" }
+    ];
+
+    const sampleRows = [
+      { period: "2025-01", reporter: "IND", partner: "ARE", flow: "Export", hs: "1006", commodity: "Rice", quantity: 125000, unit: "KG", valueUsd: 780000, port: "Mundra", source: "TRADESTAT" },
+      { period: "2025-02", reporter: "IND", partner: "ARE", flow: "Export", hs: "1006", commodity: "Rice", quantity: 143000, unit: "KG", valueUsd: 860000, port: "Nhava Sheva", source: "TRADESTAT" },
+      { period: "2025-03", reporter: "IND", partner: "ARE", flow: "Export", hs: "1006", commodity: "Rice", quantity: 156000, unit: "KG", valueUsd: 910000, port: "Mundra", source: "UN_COMTRADE" },
+      { period: "2025-04", reporter: "IND", partner: "ARE", flow: "Export", hs: "1006", commodity: "Rice", quantity: 161000, unit: "KG", valueUsd: 972000, port: "Mundra", source: "TRADESTAT" },
+      { period: "2025-05", reporter: "IND", partner: "ARE", flow: "Export", hs: "1006", commodity: "Rice", quantity: 149500, unit: "KG", valueUsd: 925000, port: "Kandla", source: "UN_COMTRADE" },
+      { period: "2025-06", reporter: "IND", partner: "ARE", flow: "Export", hs: "1006", commodity: "Rice", quantity: 170300, unit: "KG", valueUsd: 1016000, port: "Mundra", source: "TRADESTAT" },
+      { period: "2025-07", reporter: "IND", partner: "USA", flow: "Export", hs: "3004", commodity: "Medicaments", quantity: 69000, unit: "KG", valueUsd: 2150000, port: "Chennai", source: "UN_COMTRADE" },
+      { period: "2025-08", reporter: "IND", partner: "BGD", flow: "Export", hs: "5205", commodity: "Cotton yarn", quantity: 94000, unit: "KG", valueUsd: 631000, port: "Kolkata", source: "TRADESTAT" }
+    ];
+
+    const ingestionJobs = [
+      { source: "UN Comtrade", status: "Healthy", cadence: "Daily", lastRun: "2026-04-21 19:10 UTC", mode: "HTTP API" },
+      { source: "India TRADESTAT", status: "Healthy", cadence: "Weekly", lastRun: "2026-04-20 22:45 UTC", mode: "Portal batch import" },
+      { source: "data.gov.in", status: "Idle", cadence: "On demand", lastRun: "2026-04-18 09:02 UTC", mode: "Dataset/API sync" }
+    ];
+
+    const apiExamples = {
+      query: "GET /api/trade/search?flow=export&reporter=IND&partner=ARE&hs=1006&from=2025-01&to=2025-12",
+      topPartners: "GET /api/trade/top-partners?reporter=IND&flow=export&hs=1006&year=2025",
+      trend: "GET /api/trade/trend?reporter=IND&partner=ARE&hs=1006&from=2025-01&to=2025-12",
+      metadata: "GET /api/metadata/hs-codes?q=rice"
+    };
+
+    const sqlSchema = `-- PostgreSQL schema (starter)\ncreate table dim_country (\n  code varchar(3) primary key,\n  name text not null\n);\n\ncreate table dim_hs_code (\n  hs_code varchar(12) primary key,\n  description text not null,\n  level int not null\n);\n\ncreate table fact_trade (\n  id bigserial primary key,\n  source_system text not null,\n  reporter_code varchar(3) not null,\n  partner_code varchar(3) not null,\n  flow text not null,\n  period text not null,\n  hs_code varchar(12) not null,\n  commodity_name text not null,\n  quantity numeric,\n  quantity_unit text,\n  trade_value_usd numeric,\n  port_name text,\n  raw_payload jsonb,\n  ingested_at timestamptz default now()\n);\n\ncreate index idx_trade_search\n  on fact_trade (reporter_code, partner_code, flow, hs_code, period);`;
+
+    const fastApiStarter = `# FastAPI starter routes\nfrom fastapi import FastAPI, Query\n\napp = FastAPI(title=\"Official Trade Query API\")\n\n@app.get(\"/api/trade/search\")\ndef search_trade(\n    flow: str,\n    reporter: str,\n    partner: str | None = None,\n    hs: str | None = None,\n    date_from: str | None = Query(default=None, alias=\"from\"),\n    date_to: str | None = Query(default=None, alias=\"to\"),\n):\n    return {\n        \"ok\": True,\n        \"filters\": {\n            \"flow\": flow,\n            \"reporter\": reporter,\n            \"partner\": partner,\n            \"hs\": hs,\n            \"from\": date_from,\n            \"to\": date_to,\n        },\n        \"rows\": []\n    }\n\n@app.get(\"/api/metadata/hs-codes\")\ndef search_hs_codes(q: str):\n    return {\"ok\": True, \"query\": q, \"items\": []}`;
+
+    const state = {
+      reporter: "IND",
+      partner: "ARE",
+      flow: "Export",
+      hs: "1006",
+      fromDate: "2025-01",
+      toDate: "2025-12",
+      searchText: "rice"
+    };
+
+    function log(...args) {
+      console.log("[trade-app]", ...args);
+    }
+
+    window.addEventListener("error", (event) => {
+      console.error("[trade-app] uncaught error:", event.message, event.error);
+    });
+
+    function byId(id) {
+      const el = document.getElementById(id);
+      if (!el) console.error("[trade-app] missing element:", id);
+      return el;
+    }
+
+    function money(n) { return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(Number(n || 0)); }
+    function number(n) { return new Intl.NumberFormat().format(Number(n || 0)); }
+    function pctChange(current, prev) { if (!prev) return "—"; return (((current - prev) / prev) * 100).toFixed(1) + "%"; }
+
+    function fillSelect(select, items, valueKey, labelFn, selectedValue) {
+      select.innerHTML = items.map(item => `<option value="${item[valueKey]}" ${item[valueKey] === selectedValue ? "selected" : ""}>${labelFn(item)}</option>`).join("");
+    }
+
+    function syncStateFromInputs() {
+      state.searchText = byId("searchText").value;
+      state.reporter = byId("reporter").value;
+      state.partner = byId("partner").value;
+      state.flow = byId("flow").value;
+      state.hs = byId("hs").value;
+      state.fromDate = byId("fromDate").value;
+      state.toDate = byId("toDate").value;
+    }
+
+    function getFilteredRows() {
+      const query = (state.searchText || "").trim().toLowerCase();
+      const rows = sampleRows.filter(row => {
+        const matchesReporter = !state.reporter || row.reporter === state.reporter;
+        const matchesPartner = !state.partner || row.partner === state.partner;
+        const matchesFlow = !state.flow || row.flow === state.flow;
+        const matchesHs = !state.hs || row.hs === state.hs;
+        const matchesSearch = !query || row.commodity.toLowerCase().includes(query) || row.hs.includes(query);
+        const matchesFrom = !state.fromDate || row.period >= state.fromDate;
+        const matchesTo = !state.toDate || row.period <= state.toDate;
+        return matchesReporter && matchesPartner && matchesFlow && matchesHs && matchesSearch && matchesFrom && matchesTo;
+      }).sort((a, b) => a.period.localeCompare(b.period));
+      log("filtered rows", rows.length, { ...state });
+      return rows;
+    }
+
+    function renderStats(rows) {
+      byId("statValue").textContent = money(rows.reduce((sum, row) => sum + row.valueUsd, 0));
+      byId("statQty").textContent = number(rows.reduce((sum, row) => sum + row.quantity, 0));
+      byId("statPorts").textContent = String(new Set(rows.map(r => r.port)).size);
+      const latest = rows[rows.length - 1]?.valueUsd || 0;
+      const previous = rows[rows.length - 2]?.valueUsd || 0;
+      byId("statMomentum").textContent = pctChange(latest, previous);
+    }
+
+    function renderTable(rows) {
+      byId("resultCount").textContent = rows.length;
+      const tbody = byId("resultsTable");
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="muted">No rows matched the current filters.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(row => `
+        <tr>
+          <td>${row.period}</td>
+          <td>${row.flow}</td>
+          <td>${row.hs}</td>
+          <td>${row.commodity}</td>
+          <td>${row.partner}</td>
+          <td>${row.port}</td>
+          <td>${number(row.quantity)} ${row.unit}</td>
+          <td>${money(row.valueUsd)}</td>
+          <td><span class="outline-badge">${row.source}</span></td>
+        </tr>`).join("");
+    }
+
+    function renderBarChart(rows) {
+      const wrap = byId("barChart");
+      const bucket = {};
+      rows.forEach(row => { bucket[row.port] = (bucket[row.port] || 0) + row.valueUsd; });
+      const items = Object.entries(bucket).map(([port, value]) => ({ port, value }));
+      byId("portSummaryLabel").textContent = items.length ? `${items.length} ports` : "No data";
+      if (!items.length) { wrap.innerHTML = '<div class="muted">No chart data available.</div>'; return; }
+      const max = Math.max(...items.map(i => i.value), 1);
+      wrap.innerHTML = items.map(item => `<div class="bar-col"><div class="bar-value">${money(item.value)}</div><div class="bar" style="height:${Math.max(16, Math.round((item.value / max) * 200))}px"></div><div class="bar-label">${item.port}</div></div>`).join("");
+    }
+
+    function renderLineChart(rows) {
+      const svg = byId("lineChart");
+      byId("trendSummary").textContent = rows.length ? `${rows.length} periods` : "No data";
+      if (!rows.length) { svg.innerHTML = ""; return; }
+      const width = 700, height = 260, padX = 34, padTop = 18, padBottom = 34;
+      const max = Math.max(...rows.map(r => r.valueUsd), 1);
+      const min = Math.min(...rows.map(r => r.valueUsd), 0);
+      const span = Math.max(max - min, 1);
+      const points = rows.map((row, idx) => {
+        const x = padX + (idx * ((width - padX * 2) / Math.max(rows.length - 1, 1)));
+        const y = padTop + ((max - row.valueUsd) / span) * (height - padTop - padBottom);
+        return { x, y, label: row.period };
+      });
+      const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"}${p.x},${p.y}`).join(" ");
+      const areaPath = `${linePath} L ${points[points.length - 1].x},${height - padBottom} L ${points[0].x},${height - padBottom} Z`;
+      const grid = [0, 0.25, 0.5, 0.75, 1].map(step => {
+        const y = padTop + step * (height - padTop - padBottom);
+        return `<line x1="${padX}" y1="${y}" x2="${width - padX}" y2="${y}" stroke="rgba(255,255,255,0.10)" stroke-dasharray="4 6" />`;
+      }).join("");
+      const labels = points.map(p => `<text x="${p.x}" y="${height - 10}" text-anchor="middle" fill="rgba(203,213,225,0.9)" font-size="11">${p.label}</text><circle cx="${p.x}" cy="${p.y}" r="4" fill="#e0f2fe"></circle>`).join("");
+      svg.innerHTML = `<defs><linearGradient id="lineFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(34,211,238,0.40)" /><stop offset="100%" stop-color="rgba(96,165,250,0.04)" /></linearGradient></defs>${grid}<path d="${areaPath}" fill="url(#lineFill)"></path><path d="${linePath}" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>${labels}`;
+    }
+
+    function renderEndpoint() {
+      byId("generatedEndpoint").textContent = `/api/trade/search?flow=${state.flow.toLowerCase()}&reporter=${state.reporter}&partner=${state.partner}&hs=${state.hs}&from=${state.fromDate}&to=${state.toDate}`;
+    }
+
+    function renderJobs() {
+      byId("jobs").innerHTML = ingestionJobs.map(job => `<div class="job"><div class="job-top"><div><div style="font-weight:700; color:var(--text);">${job.source}</div><div class="desc" style="margin-top:6px;">${job.mode} · ${job.cadence}</div></div><div class="status ${job.status === "Healthy" ? "healthy" : "idle"}">${job.status}</div></div><div style="margin-top:12px; font-size:12px; color:var(--soft);">Last run: ${job.lastRun}</div></div>`).join("");
+    }
+
+    function renderApiExamples() {
+      byId("apiExamples").innerHTML = Object.entries(apiExamples).map(([key, value]) => `<div class="codebox" style="margin-bottom:12px;"><div style="font-weight:700; color:var(--text); margin-bottom:8px; text-transform:capitalize;">${key}</div><code>${value}</code></div>`).join("");
+      byId("sqlBox").textContent = sqlSchema;
+      byId("apiBox").textContent = fastApiStarter;
+    }
+
+    function setFeedback(html) {
+      const feedback = byId("queryFeedback");
+      feedback.style.display = "block";
+      feedback.innerHTML = html;
+    }
+
+    function renderAll(showFeedback = false) {
+      const rows = getFilteredRows();
+      renderStats(rows);
+      renderTable(rows);
+      renderBarChart(rows);
+      renderLineChart(rows);
+      renderEndpoint();
+      const feedback = byId("queryFeedback");
+      if (!showFeedback) { feedback.style.display = "none"; feedback.innerHTML = ""; return; }
+      if (rows.length) {
+        setFeedback(`<strong style="color:var(--text);">Query ran successfully.</strong><br>Found ${rows.length} matching row${rows.length === 1 ? "" : "s"}. Check the results table and console logs.`);
+      } else {
+        setFeedback(`<strong style="color:var(--text);">No matching rows in the sample dataset.</strong><br>Try India → UAE with HS 1006 and search text rice, or hit Reset.`);
+      }
+    }
+
+    function bindInputs() {
+      ["searchText", "reporter", "partner", "flow", "hs", "fromDate", "toDate"].forEach(id => {
+        const el = byId(id);
+        el.addEventListener("input", () => { syncStateFromInputs(); renderAll(false); });
+        el.addEventListener("change", () => { syncStateFromInputs(); renderAll(false); });
+      });
+      byId("runQueryBtn").addEventListener("click", () => { log("run query clicked"); syncStateFromInputs(); renderAll(true); });
+      byId("resetQueryBtn").addEventListener("click", () => {
+        log("reset clicked");
+        Object.assign(state, { reporter: "IND", partner: "ARE", flow: "Export", hs: "1006", fromDate: "2025-01", toDate: "2025-12", searchText: "rice" });
+        byId("searchText").value = state.searchText;
+        byId("reporter").value = state.reporter;
+        byId("partner").value = state.partner;
+        byId("flow").value = state.flow;
+        byId("hs").value = state.hs;
+        byId("fromDate").value = state.fromDate;
+        byId("toDate").value = state.toDate;
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        document.querySelector('.tab[data-tab="results"]').classList.add("active");
+        byId("panel-results").classList.add("active");
+        renderAll(true);
+      });
+      byId("exportBtn").addEventListener("click", () => {
+        const rows = getFilteredRows();
+        log("export clicked", rows.length);
+        if (!rows.length) { setFeedback(`<strong style="color:var(--text);">Nothing to export.</strong><br>Run a query that returns rows first.`); return; }
+        const headers = ["period", "reporter", "partner", "flow", "hs", "commodity", "quantity", "unit", "valueUsd", "port", "source"];
+        const csv = [headers.join(",")].concat(rows.map(row => headers.map(h => JSON.stringify(row[h] ?? "")).join(","))).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "official_trade_query_results.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        setFeedback(`<strong style="color:var(--text);">Export complete.</strong><br>Downloaded ${rows.length} row${rows.length === 1 ? "" : "s"} as CSV.`);
+      });
+    }
+
+    function bindTabs() {
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          log("tab clicked", tab.dataset.tab);
+          document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          tab.classList.add("active");
+          byId(`panel-${tab.dataset.tab}`).classList.add("active");
+        });
+      });
+      document.querySelectorAll(".subtab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".subtab").forEach(t => t.classList.remove("active"));
+          document.querySelectorAll(".subpanel").forEach(p => p.classList.remove("active"));
+          tab.classList.add("active");
+          byId(`subpanel-${tab.dataset.subtab}`).classList.add("active");
+        });
+      });
+    }
+
+    function init() {
+      log("init start");
+      fillSelect(byId("reporter"), countries, "code", c => c.name, state.reporter);
+      fillSelect(byId("partner"), countries, "code", c => c.name, state.partner);
+      fillSelect(byId("hs"), products, "hs", p => `${p.hs} — ${p.name}`, state.hs);
+      renderJobs();
+      renderApiExamples();
+      bindInputs();
+      bindTabs();
+      renderAll(true);
+      log("init done");
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+  </script>
 </body>
 </html>
